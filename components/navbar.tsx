@@ -27,20 +27,32 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-14">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-1 h-full">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={cn(
-                  "px-4 py-2 h-full flex items-center border-b-2 transition-colors text-sm font-medium",
-                  pathname === item.href
-                    ? "border-primary-500 text-primary-700 dark:text-primary-300"
-                    : "border-transparent text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:border-primary-300",
-                )}
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.external ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 h-full flex items-center border-b-2 transition-colors text-sm font-medium border-transparent text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:border-primary-300"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={cn(
+                    "px-4 py-2 h-full flex items-center border-b-2 transition-colors text-sm font-medium",
+                    pathname === item.href
+                      ? "border-primary-500 text-primary-700 dark:text-primary-300"
+                      : "border-transparent text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:border-primary-300",
+                  )}
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
           </div>
 
           {/* Action / Login Button on Desktop */}
@@ -80,21 +92,34 @@ export default function Navbar() {
                   </div>
                 </div>
                 <div className="flex flex-col space-y-1">
-                  {navItems.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={cn(
-                        "px-4 py-2 rounded-md text-sm font-medium",
-                        pathname === item.href
-                          ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-300"
-                          : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800",
-                      )}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {navItems.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className={cn(
+                          "px-4 py-2 rounded-md text-sm font-medium",
+                          pathname === item.href
+                            ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-300"
+                            : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800",
+                        )}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    )
+                  )}
                 </div>
 
                 <div className="mt-4 pt-4 border-t">

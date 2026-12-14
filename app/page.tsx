@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, BookOpen, CloudSun, ExternalLink, Sun } from "lucide-react"
+import { ArrowRight, Calendar, BookOpen, CloudSun, ExternalLink, Sun, Box } from "lucide-react"
 import Link from "next/link"
 import Header from "@/components/header"
 import Navbar from "@/components/navbar"
@@ -40,6 +40,17 @@ export default async function BerandaPage() {
             >
               <Sun className="h-5 w-5 text-sky-200" />
               <span>Meteo Sense</span>
+              <ExternalLink className="h-4 w-4 ml-0.5 opacity-80" />
+            </a>
+
+            <a
+              href="https://cuaca.jeris.web.id/taman-alat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base border border-indigo-400/30"
+            >
+              <Box className="h-5 w-5 text-indigo-200" />
+              <span>Taman Alat 3D</span>
               <ExternalLink className="h-4 w-4 ml-0.5 opacity-80" />
             </a>
 
