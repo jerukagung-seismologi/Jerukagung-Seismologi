@@ -10,11 +10,17 @@ import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
 import { ThemeToggle } from "@/components/theme-toggle"
 
+interface NavItem {
+  name: string
+  href: string
+  external?: boolean
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { name: "Beranda", href: "/" },
     { name: "Katalog", href: "/katalog" },
     { name: "Publikasi", href: "/publikasi" },
