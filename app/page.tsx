@@ -18,7 +18,7 @@ export default async function BerandaPage() {
             Selamat Datang di Pusat Informasi Laboratorium Jerukagung Seismologi
           </h1>
           <p className="text-xl md:text-2xl drop-shadow-lg mb-8">
-            Riset Rumpun Kebumian
+            Riset Kebumian
           </p>
           <div className="flex flex-wrap justify-center gap-4 [text-shadow:none]">
             <a
@@ -28,7 +28,7 @@ export default async function BerandaPage() {
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base border border-emerald-400/30"
             >
               <CloudSun className="h-5 w-5 text-amber-300" />
-              <span>Dashboard Jerukagung Meteorologi</span>
+              <span>Jerukagung Meteorologi</span>
               <ExternalLink className="h-4 w-4 ml-0.5 opacity-80" />
             </a>
 
@@ -44,13 +44,13 @@ export default async function BerandaPage() {
             </a>
 
             <a
-              href="https://cuaca.jeris.web.id/taman-alat"
+              href="https://taman-alat-meteorologi.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 text-sm sm:text-base border border-indigo-400/30"
             >
               <Box className="h-5 w-5 text-indigo-200" />
-              <span>Taman Alat 3D</span>
+              <span>Simulasi Taman Alat</span>
               <ExternalLink className="h-4 w-4 ml-0.5 opacity-80" />
             </a>
 
